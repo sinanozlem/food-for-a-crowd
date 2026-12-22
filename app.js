@@ -31,6 +31,8 @@
     }
     st = load(KEY);
     if (!st || !Array.isArray(st.items) || !st.per) st = fresh();
+    // Sayfanın hazır örneği (ör. 50 kişilik büfe) kişi sınırına takılmaz
+    function sample() { return st.adults === C.preset.adults && st.kids === C.preset.kids; }
     function store() { save(KEY, st); }
     function imp() { return units === "us" || units === "uk"; }
     function amount(x) { return Food.shop(x.total, x.unit, units, nf); }
@@ -42,7 +44,8 @@
       var r = Food.calc({ adults: st.adults, kids: st.kids, vegs: st.vegs, drinkers: st.drinkers, reserve: st.reserve, style: st.style, appetite: st.app, items: st.items, per: st.per });
       var b = $("list"), msg = $("msg"); b.innerHTML = ""; msg.textContent = ""; msg.className = ""; lines = [];
       $("alcbox").hidden = !st.items.some(function (i) { return Food.ITEMS[i][0] === "alc"; });
-      var show = r.people > 0 && r.items.length > 0; $("out").hidden = !show;
+      var has = r.people > 0 && r.items.length > 0, lock = Pro.locked(has && !sample() ? r.people : 0, $("pro")), show = has && !lock; $("out").hidden = !show;
+      if (lock) return;
       if (!show) { msg.textContent = t.empty; msg.className = "warn"; return; }
       if (r.noVegMain) { msg.textContent = t.noveg; msg.className = "warn"; }
       $("who").textContent = t["for"].replace("{a}", st.adults).replace("{k}", st.kids);
@@ -86,8 +89,8 @@
     function factor() { return st.from > 0 && st.to > 0 ? st.to / st.from : 0; }
     // Yalnızca sonuçları yazar; kullanıcı yazarken kutular yeniden kurulmaz
     function results() {
-      var f = factor(), out = $("rprint"), bad = false; out.innerHTML = ""; lines = [];
-      $("rfactor").textContent = f ? t.r_factor.replace("{x}", nf(f, 2)) : t.r_need; $("rfactor").className = f ? "" : "warn";
+      var lock = Pro.locked(!st.own && st.to === 50 ? 0 : st.to || 0, $("rpro")) /* hazır örnek açık */, f = lock ? 0 : factor(), out = $("rprint"), bad = false; out.innerHTML = ""; lines = [];
+      $("rfactor").hidden = lock; $("rfactor").textContent = f ? t.r_factor.replace("{x}", nf(f, 2)) : t.r_need; $("rfactor").className = f ? "" : "warn";
       $("rtitle").textContent = (st.name ? st.name + ", " : "") + t.r_for.replace("{n}", nf(st.to || 0, 0));
       Array.prototype.forEach.call($("rows").children, function (box, i) {
         var r = st.rows[i], v = Food.parse(r.a, en), res = box.querySelector(".rres"), inp = box.querySelector(".ramt"), wrong = v !== null && !(v >= 0);
@@ -124,11 +127,12 @@
     $("rreset").addEventListener("click", function () { st = fresh(); try { localStorage.removeItem(KEY); } catch (e) { /* kayıt kapalı */ } fill(); });
     $("rprintbtn").addEventListener("click", function () { document.body.className = "p-recipe"; window.print(); });
     copier($("rcopy"), function () { return $("rtitle").textContent + "\n" + lines.join("\n"); });
-    fill();
+    redraw.push(results); fill();
   }
 
   if (C.preset) menuTool();
   if ($("recipe")) recipeTool();
+  Pro.onChange(function () { redraw.forEach(function (f) { f(); }); });
   applyUnits();
   $("lang").addEventListener("change", function () { location.href = this.value; });
   var ask; window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; $("install").hidden = false; });

@@ -1,4 +1,4 @@
-var CACHE = "food-22bfbf3d", ASSETS = ["/", "/tr/", "/de/", "/es/", "/fr/", "/pt/", "/app.js?v=22bfbf3d", "/engine.js?v=22bfbf3d", "/app.css?v=22bfbf3d", "/icons/icon-192.png"];
+var CACHE = "food-a11251ed", ASSETS = ["/", "/tr/", "/de/", "/es/", "/fr/", "/pt/", "/app.js?v=a11251ed", "/engine.js?v=a11251ed", "/license.js?v=a11251ed", "/app.css?v=a11251ed", "/icons/icon-192.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });
