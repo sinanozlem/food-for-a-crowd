@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portions.pranatalents.com/sitemap.xml
