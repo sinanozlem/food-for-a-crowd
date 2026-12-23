@@ -25,7 +25,7 @@ tbody th{font-weight:400;hyphens:auto;overflow-wrap:anywhere}.num tbody th{min-w
 small{color:var(--mut);font-size:13px}#who{color:var(--mut);margin:0 0 6px}
 .txt{max-width:760px}.txt h2{font-size:21px;margin:26px 0 8px}.num td,.num thead th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.num th:first-child{text-align:left!important}
 details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
-.disc{font-size:13px;color:#6B3A3A;background:#FBEFEF;border-radius:8px;padding:10px 12px;margin:22px 0}.foot{color:var(--mut);font-size:13px;padding:16px;text-align:center}a{color:var(--pri)}
+.disc{font-size:13px;color:#6B3A3A;background:#FBEFEF;border-radius:8px;padding:10px 12px;margin:22px 0}.foot{color:var(--mut);font-size:13px;padding:16px;text-align:center}.foot a{display:inline-block;font-size:16px;font-weight:600;padding:10px 0}a{color:var(--pri)}
 .scroll{overflow-x:auto}@media(max-width:480px){.card{padding:14px}.res th,.res td{padding:7px 3px;font-size:15px}.amt{font-size:16px!important}.per input{width:64px}.num{font-size:14px}.num th,.num td{padding:7px 5px}}
 [hidden]{display:none!important}
 .feat{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0}.feat li{background:#EAF2E2;border-radius:8px;padding:6px 12px;font-size:15px;font-weight:600}
